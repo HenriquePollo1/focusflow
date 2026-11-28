@@ -1,0 +1,46 @@
+/*Aplicando as fontes*/
+
+.aside h1{
+  font: var(--font-title);
+}
+
+.aside p{
+  font: var(--font-small);
+}
+
+.svg{
+  width: 4rem;
+  height:4rem;
+}
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid red;
+}
+
+.main{
+  padding-top: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+.aside{
+  display: flex;
+  flex-direction: row;
+
+  & h1, p{
+    margin: 0;
+    padding-top:10px;
+  }
+
+}
+
+.sub-aside{
+  display: flex;
+  flex-direction: column;
+}
+
+.tomato-img{
+  height:  8rem;
+  width: 8rem;
+}

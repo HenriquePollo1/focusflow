@@ -1,0 +1,36 @@
+/* A fonte Inter é carregada no <head> do index.html */
+
+:root{
+  /* Família */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Pesos */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Tamanhos */
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-md: 1rem;      /* 16px */
+  --font-size-lg: 1.25rem;   /* 20px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --font-size-2xl: 2rem;     /* 32px */
+
+  /* Atalhos prontos (shorthand: peso tamanho/altura-da-linha família) */
+  --font-title: var(--font-bold) var(--font-size-2xl)/1.2 var(--font-family);
+  --font-subtitle: var(--font-semibold) var(--font-size-lg)/1.3 var(--font-family);
+  --font-body: var(--font-regular) var(--font-size-md)/1.5 var(--font-family);
+  --font-small: var(--font-regular) var(--font-size-sm)/1.4 var(--font-family);
+}
+
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font: var(--font-body);
+}
