@@ -1,1 +1,5 @@
 
+.countdown{
+  font-size: var(--font-size-timer);
+  color:var(--color-green);
+}
