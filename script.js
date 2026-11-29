@@ -1,3 +1,33 @@
+// 1. Variáveis do topo
+const tempoInicial = 65; // para testar. Pomodoro de verdade: 1500
+let restante = tempoInicial;
+const startBtn = document.querySelector(".button-start");
+const display = document.querySelector(".countdown");
 
+// 2. Quando clicar no botão
+startBtn.addEventListener("click", () => {
+  restante = tempoInicial;
+  startBtn.disabled = true;
 
-const tempoInicial = 65;
+  // 3. A cada segundo
+  const countdownInterval = setInterval(() => {
+    if (restante > 0) {
+      const minutos = Math.floor(restante / 60);
+      const segundos = restante % 60;
+
+      let segundosArrumado = segundos;
+      if (segundos < 10) {
+        segundosArrumado = "0" + segundos;
+      }
+
+      display.textContent = minutos + ":" + segundosArrumado;
+    } else {
+      // 4. Quando o tempo acaba
+      display.textContent = "fim do countdowntimer";
+      startBtn.disabled = false;
+      clearInterval(countdownInterval);
+    }
+
+    restante = restante - 1;
+  }, 1000);
+});
