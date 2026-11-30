@@ -1,4 +1,32 @@
 
+/* Botão Start */
+.button-start{
+  font: var(--font-subtitle);
+  color: white;
+  background-color: var(--color-red);
+  border: none;
+  border-radius: 999px; /* formato de pílula */
+  padding: 0.9rem 3rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(217, 72, 59, 0.3);
+  transition: background-color 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.button-start:hover{
+  background-color: var(--color-red-dark);
+}
+
+.button-start:active{
+  transform: scale(0.97); /* "afunda" ao clicar */
+}
+
+/* Enquanto o timer roda, o JS deixa o botão disabled */
+.button-start:disabled{
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 .switch {
   position: relative;
   display: inline-block;

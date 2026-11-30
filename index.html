@@ -28,13 +28,25 @@
       <div class="sub-aside">
         <h1>Focusflow</h1>
         <p>A pomodoro Timer</p>
-        <button class="button-start">start</button>
-      </div>  
+      </div>
     </div>
-    <div class="main">
-      <div class="countdown"></div>
+  </div>
+
+  <main class="timer">
+    <div class="timer-card">
+      <div class="ring">
+        <svg class="ring-svg" viewBox="0 0 200 200">
+          <!-- círculo de fundo (trilho) -->
+          <circle class="ring-track" cx="100" cy="100" r="90" />
+          <!-- círculo que esvazia. pathLength="100" = a volta inteira vale 100 -->
+          <circle class="ring-progress" cx="100" cy="100" r="90" pathLength="100" />
+        </svg>
+        <div class="countdown">--:--</div>
+      </div>
+      <button class="button-start">Start</button>
     </div>
-    </div>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>

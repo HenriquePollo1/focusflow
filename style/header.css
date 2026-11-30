@@ -16,13 +16,19 @@
 .header{
   display: flex;
   justify-content: space-between;
-  border: 1px solid red;
+  padding: 1.5rem 2rem;
 }
 
-.main{
-  padding-top: 0.625rem;
-  padding-right: 0.625rem;
+.aside{
+  gap: 0.75rem;
+  align-items: center;
 }
+
+.aside p{
+  color: var(--color-muted);
+}
+
+
 
 .aside{
   display: flex;
