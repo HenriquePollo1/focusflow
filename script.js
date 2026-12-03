@@ -1,5 +1,11 @@
 // 1. Variáveis do topo
-const tempoInicial = 65; // para testar. Pomodoro de verdade: 1500
+
+const tempoFoco = 10;
+const tempoPause = 5;
+const tempoPausaLonga = 10;
+
+let modo = "foco"; // "foco", "pausa" ou "pausa longa"
+let tempoInicial = tempoFoco; // tempo inicial do modo atual, em segundos
 let restante = tempoInicial;
 const startBtn = document.querySelector(".button-start");
 const display = document.querySelector(".countdown");
@@ -67,10 +73,20 @@ startBtn.addEventListener("click", () => {
       display.textContent = minutos + ":" + segundosArrumado;
     } else {
       // 4. Quando o tempo acaba
-      display.textContent = "Fim!";
       startBtn.disabled = false;
       clearInterval(countdownInterval);
       tocarAlarme();
+
+      // Troca de modo: acabou a aula, vai pro recreio (e vice-versa)
+      if (modo === "foco") {
+        modo = "pausa";
+        tempoInicial = tempoPause;
+        display.textContent = "Pausa!";
+      } else {
+        modo = "foco";
+        tempoInicial = tempoFoco;
+        display.textContent = "Foco!";
+      }
     }
 
     atualizarAnel();
