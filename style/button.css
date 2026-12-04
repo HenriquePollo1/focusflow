@@ -1,6 +1,6 @@
 
 /* Botão Start */
-.button-start{
+.button-start, .button-pause, .button-reset {
   font: var(--font-subtitle);
   color: white;
   background-color: var(--color-red);
@@ -12,16 +12,16 @@
   transition: background-color 0.2s, transform 0.1s, opacity 0.2s;
 }
 
-.button-start:hover{
+.button-start:hover, .button-pause:hover, .button-reset:hover {
   background-color: var(--color-red-dark);
 }
 
-.button-start:active{
+.button-start:active,.button-pause:active, .button-reset:active {
   transform: scale(0.97); /* "afunda" ao clicar */
 }
 
 /* Enquanto o timer roda, o JS deixa o botão disabled */
-.button-start:disabled{
+.button-start:disabled, .button-pause:disabled, .button-reset:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   box-shadow: none;
