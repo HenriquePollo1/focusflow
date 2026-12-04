@@ -88,3 +88,56 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 }
+
+/* =========================================================
+   🌙 Interruptor do modo escuro
+   A bolinha desliza e troca ☀️ por 🌙 ao clicar
+   ========================================================= */
+
+.switch-tema {
+  position: relative;
+  display: block;
+  width: 76px;   /* largura do trilho */
+  height: 40px;  /* altura do trilho */
+  cursor: pointer;
+}
+
+.switch-tema input {
+  display: none; /* esconde a caixinha de marcar padrão */
+}
+
+/* O trilho (o "fundo" do interruptor) */
+.trilho {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background-color: var(--color-green);
+  transition: background-color 0.3s;
+}
+
+/* A bolinha, com o sol dentro */
+.trilho::before {
+  content: "☀️";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 32px;   /* 40 de altura - 4 em cima - 4 embaixo */
+  height: 32px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+}
+
+/* Marcado: o trilho escurece e a bolinha vai pra direita com a lua */
+.switch-tema input:checked + .trilho {
+  background-color: var(--color-dark);
+}
+
+.switch-tema input:checked + .trilho::before {
+  content: "🌙";
+  transform: translateX(36px); /* 76 - 32 da bolinha - 4 - 4 de folga */
+}

@@ -11,6 +11,7 @@
   --color-muted: rgb(110, 116, 112);
   --color-bg: rgb(250, 246, 241);
   --color-card: rgb(255, 255, 255);
+
   /* Pesos */
   --font-regular: 400;
   --font-medium: 500;
@@ -33,6 +34,16 @@
   --font-small: var(--font-regular) var(--font-size-sm)/1.4 var(--font-family);
 }
 
+/* 🌙 MODO ESCURO
+   Quando o <body> tem a etiqueta "dark", as variáveis ganham valores novos.
+   Quem usa var(--color-bg), var(--color-card)... muda sozinho! */
+body.dark {
+  --color-bg: rgb(24, 32, 27);       /* fundo: musgo quase preto */
+  --color-card: rgb(34, 45, 38);     /* cartão: um pouco mais claro que o fundo */
+  --color-dark: rgb(232, 236, 230);  /* texto: quase branco */
+  --color-muted: rgb(160, 170, 163); /* texto secundário: cinza claro */
+}
+
 *{
   padding: 0;
   margin: 0;
@@ -44,4 +55,5 @@ body{
   color: var(--color-dark);
   background-color: var(--color-bg);
   min-height: 100vh;
+  transition: background-color 0.4s, color 0.4s; /* escurece suave */
 }
