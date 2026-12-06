@@ -2,22 +2,32 @@ const countdownElement = document.querySelector('.countdown');
 const buttonstart = document.querySelector('.button-start');
 const buttonpause = document.querySelector('.button-pause');
 const buttonreset = document.querySelector('.button-reset');
-const ringProgress = document.querySelector('.ring-progress'); // o círculo que esvazia
+const ringProgress = document.querySelector('.ring-progress'); 
 
-const tempoTotal = 25 * 60;   // 🎯 o tempo mora num lugar só (DRY!)
 
+
+// ⏱️ Tempos de cada modo (nunca mudam → const)
+const tempoFoco = 25 * 60;
+const tempoPausa = 5 * 60;
+
+// 🧠 Estado: o que MUDA enquanto o programa roda → let
+let modo = "foco";          // "foco" ou "pausa"
+let tempoTotal = tempoFoco; // o tempo do modo atual (o anel usa ele)
 let countdown = tempoTotal;
 let countdownInterval = null;
 
 buttonstart.addEventListener('click', () => {
   startCountdown();
+  atualizarAnelVerde();
 });
 
 buttonpause.addEventListener('click', () => {
   pauseCountdown();
+  atualizarAnelAmarelo();
 });
 buttonreset.addEventListener('click', () => {
   resetCountdown();
+  atualizarAnelVermelho();
 });
 
 function startCountdown(){
@@ -30,16 +40,31 @@ function startCountdown(){
     countdown--;                                          // 1º diminui
     countdownElement.textContent = formatTime(countdown); // 2º mostra o número
     atualizarAnel(countdown, tempoTotal);                 //    e o anel
-
-    // 3º chegou no zero? Para tudo
+    // 3º chegou no zero? Para tudo e troca de modo
     if (countdown <= 0) {
-      countdownElement.textContent = 'Tempo esgotado!';
       clearInterval(countdownInterval);
       countdownInterval = null;
-      countdown = tempoTotal;
+      trocarModo();
     }
 
   }, 1000);
+}
+
+// 🔄 Semáforo: acabou o foco, vira pausa. Acabou a pausa, vira foco.
+function trocarModo() {
+  if (modo === "foco") {
+    modo = "pausa";
+    tempoTotal = tempoPausa;
+    countdownElement.textContent = "Pausa! ☕";
+    console.log("Pausa! ☕");
+  } else {
+    modo = "foco";
+    tempoTotal = tempoFoco;
+    countdownElement.textContent = "Foco! 📚";
+  }
+
+  countdown = tempoTotal;               // prepara o tempo do modo novo
+  atualizarAnel(countdown, tempoTotal); // anel cheio de novo
 }
 
 function pauseCountdown() {
@@ -77,3 +102,18 @@ const inputDarkmode = document.querySelector('.input-darkmode');
 inputDarkmode.addEventListener('change', () => {
   document.body.classList.toggle('dark', inputDarkmode.checked);
 });
+
+function atualizarAnelVerde(){
+  //criar a lógica para atualizar o anel verde
+  ringProgress.style.stroke = "green";
+}
+
+function atualizarAnelVermelho(){
+  //criar a lógica para atualizar o anel vermelho
+  ringProgress.style.stroke = "red";
+}
+
+function atualizarAnelAmarelo(){
+  //criar a lógica para atualizar o anel amarelo
+  ringProgress.style.stroke = "yellow";
+}

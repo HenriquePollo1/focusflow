@@ -52,6 +52,7 @@
   stroke-dasharray: 100; /* um traço do tamanho da volta inteira */
   stroke-dashoffset: 0;  /* 0 = cheio, 100 = vazio (o JS muda isso) */
   transition: stroke-dashoffset 1s linear; /* anda suave entre os segundos */
+  transition: stroke 0.4s; /* muda de cor suave */  
 }
 
 /* O número fica em cima do SVG, centralizado */
