@@ -30,6 +30,7 @@
         <p>A pomodoro Timer</p>
       </div>
     </div>
+    
     <div class="main-header">
       <label class="switch-tema">
         <input type="checkbox" class="input-darkmode">
@@ -39,7 +40,14 @@
   </div>
 
   <main class="timer">
+
     <div class="timer-card">
+      <div class="button-card">
+        <button class="button-start">Start</button>
+        <button class="button-pause">Pause</button>
+        <button class="button-reset">Reset</button>
+        <button class="button-long-pause">Long Pause</button>
+      </div>
       <div class="ring">
         <svg class="ring-svg" viewBox="0 0 200 200">
           <!-- círculo de fundo (trilho) -->
@@ -49,9 +57,10 @@
         </svg>
         <div class="countdown">--:--</div>
       </div>
-      <button class="button-start">Start</button>
-      <button class="button-pause">Pause</button>
-      <button class="button-reset">Reset</button>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      </div>
     </div>
   </main>
 

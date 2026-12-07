@@ -3,8 +3,11 @@ const buttonstart = document.querySelector('.button-start');
 const buttonpause = document.querySelector('.button-pause');
 const buttonreset = document.querySelector('.button-reset');
 const ringProgress = document.querySelector('.ring-progress'); 
+const sound = new Audio('/home/henrique/Documentos/programação-projetos/focusflow/src/sound/190489__trip_sound__song_alarm.wav');
+const progressBar = document.querySelector('.progress-bar');
+const progressFill = document.querySelector('.progress-fill');
 
-
+const buttonLongPause = document.querySelector('.button-long-pause');
 
 // ⏱️ Tempos de cada modo (nunca mudam → const)
 const tempoFoco = 25 * 60;
@@ -29,6 +32,14 @@ buttonreset.addEventListener('click', () => {
   resetCountdown();
   atualizarAnelVermelho();
 });
+buttonLongPause.addEventListener('click', () => {
+  modo = "long-pause";
+  tempoTotal = 15 * 60; // 15 minutos
+  countdown = tempoTotal;
+  countdownElement.textContent = " Long pAse! ";
+  atualizarAnelAzul();
+  startCountdown();
+});
 
 function startCountdown(){
   if (countdownInterval !== null) {
@@ -45,6 +56,7 @@ function startCountdown(){
       clearInterval(countdownInterval);
       countdownInterval = null;
       trocarModo();
+      sound.play();
     }
 
   }, 1000);
@@ -90,6 +102,7 @@ function formatTime(time) {
 function atualizarAnel(restante, total) {
   const fracao = restante / total;                     // 1 = cheio, 0 = vazio
   ringProgress.style.strokeDashoffset = 100 - fracao * 100;
+  countdownProgress();
 }
 
 // Quando a página abre: mostra o tempo e o anel cheio
@@ -99,7 +112,7 @@ atualizarAnel(countdown, tempoTotal);
 // 🌙 MODO ESCURO
 const inputDarkmode = document.querySelector('.input-darkmode');
 
-inputDarkmode.addEventListener('change', () => {
+  inputDarkmode.addEventListener('change', () => {
   document.body.classList.toggle('dark', inputDarkmode.checked);
 });
 
@@ -117,3 +130,12 @@ function atualizarAnelAmarelo(){
   //criar a lógica para atualizar o anel amarelo
   ringProgress.style.stroke = "yellow";
 }
+//Anel do long break
+function atualizarAnelAzul(){
+  //criar a lógica para atualizar o anel azul
+  ringProgress.style.stroke = "blue";
+}
+
+
+  
+

@@ -70,3 +70,10 @@
   letter-spacing: -0.03em;
   color: var(--color-dark);
 }
+
+.button-card{
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
