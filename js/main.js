@@ -1,24 +1,33 @@
+
+// 📦 Elementos da página
 const countdownElement = document.querySelector('.countdown');
 const buttonstart = document.querySelector('.button-start');
 const buttonpause = document.querySelector('.button-pause');
 const buttonreset = document.querySelector('.button-reset');
-const ringProgress = document.querySelector('.ring-progress'); 
-const sound = new Audio('/home/henrique/Documentos/programação-projetos/focusflow/src/sound/190489__trip_sound__song_alarm.wav');
-const progressBar = document.querySelector('.progress-bar');
-const progressFill = document.querySelector('.progress-fill');
-
 const buttonLongPause = document.querySelector('.button-long-pause');
+const ringProgress = document.querySelector('.ring-progress');
+const tomatesElement = document.querySelector('.tomates');   // 🍅🍅⚪⚪
+const cicloTexto = document.querySelector('.ciclo-texto');   // "faltam 12 focos..."
+// 🔔 Caminho RELATIVO (a partir do index.html): funciona em qualquer computador e no GitHub Pages
+const sound = new Audio('src/sound/190489__trip_sound__song_alarm.wav');
+const btnAdd = document.querySelector('.btn-add');
+const destino = document.querySelector('.destino');
+const card = document.querySelector('.timer-card');
 
 // ⏱️ Tempos de cada modo (nunca mudam → const)
 const tempoFoco = 25 * 60;
 const tempoPausa = 5 * 60;
+const tempoPausaLonga = 15 * 60;
+const focosAtePausaLonga = 4; // a cada 4 focos, ganha uma pausa longa
 
 // 🧠 Estado: o que MUDA enquanto o programa roda → let
-let modo = "foco";          // "foco" ou "pausa"
-let tempoTotal = tempoFoco; // o tempo do modo atual (o anel usa ele)
-let countdown = tempoTotal;
-let countdownInterval = null;
+let modo = "foco";            // "foco", "pausa" ou "long-pause"
+let tempoTotal = tempoFoco;   // o tempo do modo atual (o anel usa ele)
+let countdown = tempoTotal;   // o tempo restante (o número que aparece na tela)
+let countdownInterval = null; // referência para o setInterval (para poder parar depois)
+let focosFeitos = 0;          // quantos focos já terminaram neste ciclo
 
+// 🖱️ Botões
 buttonstart.addEventListener('click', () => {
   startCountdown();
   atualizarAnelVerde();
@@ -28,22 +37,16 @@ buttonpause.addEventListener('click', () => {
   pauseCountdown();
   atualizarAnelAmarelo();
 });
+
 buttonreset.addEventListener('click', () => {
   resetCountdown();
   atualizarAnelVermelho();
 });
-buttonLongPause.addEventListener('click', () => {
-  modo = "long-pause";
-  tempoTotal = 15 * 60; // 15 minutos
-  countdown = tempoTotal;
-  countdownElement.textContent = " Long pAse! ";
-  atualizarAnelAzul();
-  startCountdown();
-});
 
 function startCountdown(){
   if (countdownInterval !== null) {
-    return;
+    console.log("O countdown já está em andamento.");
+    return; // Se já estiver em andamento, não faz nada
   }
 
   // O número atual JÁ está na tela. Então, a cada segundo:
@@ -62,14 +65,34 @@ function startCountdown(){
   }, 1000);
 }
 
-// 🔄 Semáforo: acabou o foco, vira pausa. Acabou a pausa, vira foco.
+// 🔄 Semáforo: decide qual é o próximo modo
+//!reescrever
+
 function trocarModo() {
   if (modo === "foco") {
-    modo = "pausa";
-    tempoTotal = tempoPausa;
-    countdownElement.textContent = "Pausa! ☕";
-    console.log("Pausa! ☕");
+    // Acabou um FOCO: conta mais um 🍅
+    focosFeitos++;
+    if (focosFeitos === focosAtePausaLonga) {
+      // Já fez 4? Ganhou a pausa LONGA 🛋️
+      modo = "long-pause";
+      tempoTotal = tempoPausaLonga;
+      countdownElement.textContent = "Pausa longa! 🛋️";
+      atualizarAnelAzul();
+    } else {
+      // Ainda não? Pausa curta ☕
+      modo = "pausa";
+      tempoTotal = tempoPausa;
+      countdownElement.textContent = "Pausa! ☕";
+    }
+    
   } else {
+    // Acabou uma PAUSA (curta ou longa)
+    
+    // ⚠️ Pergunta ANTES de mudar o modo! Depois do modo = "foco", a resposta se perde
+    if (modo === "long-pause") {
+      focosFeitos = 0; // ciclo completo: zera os tomates
+    }
+    
     modo = "foco";
     tempoTotal = tempoFoco;
     countdownElement.textContent = "Foco! 📚";
@@ -77,8 +100,8 @@ function trocarModo() {
 
   countdown = tempoTotal;               // prepara o tempo do modo novo
   atualizarAnel(countdown, tempoTotal); // anel cheio de novo
+  desenharCiclo();                      // atualiza os tomates
 }
-
 function pauseCountdown() {
   clearInterval(countdownInterval);
   countdownInterval = null;
@@ -102,40 +125,74 @@ function formatTime(time) {
 function atualizarAnel(restante, total) {
   const fracao = restante / total;                     // 1 = cheio, 0 = vazio
   ringProgress.style.strokeDashoffset = 100 - fracao * 100;
-  countdownProgress();
 }
 
-// Quando a página abre: mostra o tempo e o anel cheio
+// 🍅 Desenha os tomates e o texto
+// . Exemplo: focosFeitos = 2 → "🍅🍅⚪⚪"
+
+function desenharCiclo() {
+  const feitos = Math.min(focosFeitos, focosAtePausaLonga); // nunca passa de 4
+  const faltam = focosAtePausaLonga - feitos;
+  tomatesElement.textContent = "🍅".repeat(feitos) + "⚪".repeat(faltam);  
+  
+  if (modo === "long-pause") {
+    cicloTexto.textContent = "Pausa longa! 🎉";
+  } else if (faltam === 1) {
+    cicloTexto.textContent = "falta 1 foco para a pausa longa";
+  } else {
+    cicloTexto.textContent = "faltam " + faltam + " focos para a pausa longa";
+  }
+}
+
+// Quando a página abre: mostra o tempo, o anel cheio e os tomates
 countdownElement.textContent = formatTime(countdown);
 atualizarAnel(countdown, tempoTotal);
+desenharCiclo();
+
+// Botão de pausa longa: pula direto para ela, na hora
+buttonLongPause.addEventListener('click', () => {
+  pauseCountdown();                // desliga o relógio, se estiver rodando
+  modo = "long-pause";
+  tempoTotal = tempoPausaLonga;
+  countdown = tempoTotal;
+  countdownElement.textContent = formatTime(countdown);
+  atualizarAnel(countdown, tempoTotal);
+  atualizarAnelAzul();
+  desenharCiclo();
+  startCountdown();                // liga o relógio de novo, agora com 15 min
+});
 
 // 🌙 MODO ESCURO
 const inputDarkmode = document.querySelector('.input-darkmode');
 
-  inputDarkmode.addEventListener('change', () => {
+inputDarkmode.addEventListener('change', () => {
   document.body.classList.toggle('dark', inputDarkmode.checked);
 });
 
+// 🎨 Cores do anel
 function atualizarAnelVerde(){
-  //criar a lógica para atualizar o anel verde
   ringProgress.style.stroke = "green";
 }
 
 function atualizarAnelVermelho(){
-  //criar a lógica para atualizar o anel vermelho
   ringProgress.style.stroke = "red";
 }
 
 function atualizarAnelAmarelo(){
-  //criar a lógica para atualizar o anel amarelo
   ringProgress.style.stroke = "yellow";
 }
-//Anel do long break
+
+// Anel da pausa longa
 function atualizarAnelAzul(){
-  //criar a lógica para atualizar o anel azul
   ringProgress.style.stroke = "blue";
 }
 
 
-  
+
+
+
+
+
+
+
 

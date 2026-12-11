@@ -51,8 +51,7 @@
   stroke-linecap: round; /* pontas arredondadas */
   stroke-dasharray: 100; /* um traço do tamanho da volta inteira */
   stroke-dashoffset: 0;  /* 0 = cheio, 100 = vazio (o JS muda isso) */
-  transition: stroke-dashoffset 1s linear; /* anda suave entre os segundos */
-  transition: stroke 0.4s; /* muda de cor suave */  
+  transition: stroke-dashoffset 1s linear, stroke 0.4s;
 }
 
 /* O número fica em cima do SVG, centralizado */
@@ -77,3 +76,21 @@
   flex-wrap: wrap;
   justify-content: center;
 }
+/* 🍅 Ciclo: tomates + texto embaixo do anel */
+.ciclo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tomates{
+  font-size: 1.5rem;
+  letter-spacing: 0.25rem;
+}
+
+.ciclo-texto{
+  font: var(--font-small);
+  color: var(--color-muted); /* usa variável: funciona no modo escuro */
+}
+

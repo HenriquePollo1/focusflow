@@ -141,3 +141,9 @@ input:checked + .slider:before {
   content: "🌙";
   transform: translateX(36px); /* 76 - 32 da bolinha - 4 - 4 de folga */
 }
+.btn-add { color: #E4572E; background: none; border: none; cursor: pointer; }
+.btn-add:hover { color: #c2411d; }
+
+.btn-close { color: #E4572E; background: none; border: none; cursor: pointer; }
+.btn-close:hover { color: #c2411d; }
+
