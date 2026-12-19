@@ -25,7 +25,7 @@
   --font-size-lg: 1.25rem;   /* 20px */
   --font-size-xl: 1.5rem;    /* 24px */
   --font-size-2xl: 2rem;     /* 32px */
-  --font-size-timer: clamp(3rem, 14vw, 4.5rem); /* cabe dentro do anel */
+  --font-size-timer: clamp(2rem, 6vw, 3.5rem); /* cabe dentro do anel */
 
   /* Atalhos prontos (shorthand: peso tamanho/altura-da-linha família) */
   --font-title: var(--font-bold) var(--font-size-2xl)/1.2 var(--font-family);

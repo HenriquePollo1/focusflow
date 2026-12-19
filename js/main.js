@@ -1,21 +1,21 @@
 
-const countdownElement = document.querySelector('.countdown');
+// Elementos ÚNICOS da página (barra de controles + dark mode)
 const buttonStart = document.querySelector('.button-start');
 const buttonPause = document.querySelector('.button-pause');
 const buttonReset = document.querySelector('.button-reset');
 const buttonLongPause = document.querySelector('.button-long-pause');
 const buttonPlusPomodoro = document.querySelector('.btn-add');
-const ringProgress = document.querySelector('.ring-progress');
-const tomatesElement = document.querySelector('.tomates');
+const relogiosElement = document.querySelector('.relogios');
 const inputDarkmode = document.querySelector('.input-darkmode');
 
 const sound = new Audio('src/sound/190489__trip_sound__song_alarm.wav');
 
-// Configurações
+// Configurações (iguais para todos os relógios)
 const TEMPO_FOCO = 25 * 60;
 const TEMPO_PAUSA = 5 * 60;
 const TEMPO_PAUSA_LONGA = 15 * 60;
 const FOCOS_ATE_PAUSA_LONGA = 4;
+const MAX_POMODOROS = 3;
 
 const MODOS = {
   'foco': {
@@ -32,94 +32,151 @@ const MODOS = {
   }
 };
 
-// Estado do cronômetro
-let modo = 'foco';
-let tempoTotal = MODOS[modo].tempo;
-let countdown = tempoTotal;
-let countdownInterval = null;
-let focosFeitos = 0;
+// ─────────────────────────────────────────────────────────────
+// FÁBRICA DE RELÓGIOS
+// Cada vez que chamamos criarTimer(clockArea), nasce um relógio novo
+// com as SUAS PRÓPRIAS variáveis. As funções de dentro "lembram"
+// dessas variáveis (isso se chama closure).
+// ─────────────────────────────────────────────────────────────
+function criarTimer(clockArea) {
+  // Elementos DESTE relógio: busca dentro do clockArea, não no document
+  const countdownElement = clockArea.querySelector('.countdown');
+  const ringProgress = clockArea.querySelector('.ring-progress');
+  const tomatesElement = clockArea.querySelector('.tomates');
 
-// Iniciar cronômetro
-function startCountdown() {
-  if (countdownInterval !== null) return;
+  // Estado DESTE relógio
+  let modo = 'foco';
+  let tempoTotal = MODOS[modo].tempo;
+  let countdown = tempoTotal;
+  let countdownInterval = null;
+  let focosFeitos = 0;
 
-  pintarAnel(MODOS[modo].cor);
+  // Iniciar cronômetro
+  function startCountdown() {
+    if (countdownInterval !== null) return;
 
-  countdownInterval = setInterval(tick, 1000);
-}
+    pintarAnel(MODOS[modo].cor);
 
-// Contagem regressiva
-function tick() {
-  countdown = Math.max(0, countdown - 1);
+    countdownInterval = setInterval(tick, 1000);
+  }
 
-  mostrarTempo();
-  atualizarAnel();
+  // Contagem regressiva
+  function tick() {
+    countdown = Math.max(0, countdown - 1);
 
-  if (countdown === 0) {
+    mostrarTempo();
+    atualizarAnel();
+
+    if (countdown === 0) {
+      pararRelogio();
+      tocarAlarme();
+      trocarModo();
+    }
+  }
+
+  // Pausar cronômetro
+  function pauseCountdown() {
+    if (countdownInterval === null) return;
+
     pararRelogio();
-    tocarAlarme();
-    trocarModo();
+    pintarAnel('yellow');
   }
-}
 
-// Pausar cronômetro
-function pauseCountdown() {
-  if (countdownInterval === null) return;
+  // Reiniciar cronômetro
+  function resetCountdown() {
+    pararRelogio();
 
-  pararRelogio();
-  pintarAnel('yellow');
-}
+    countdown = tempoTotal;
 
-// Reiniciar cronômetro
-function resetCountdown() {
-  pararRelogio();
+    mostrarTempo();
+    atualizarAnel();
+    pintarAnel('red');
+  }
 
-  countdown = tempoTotal;
+  // Encerrar intervalo
+  function pararRelogio() {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
 
-  mostrarTempo();
-  atualizarAnel();
-  pintarAnel('red');
-}
+  // Alternar entre foco e pausa
+  function trocarModo() {
+    if (modo === 'foco') {
+      focosFeitos++;
 
-// Encerrar intervalo
-function pararRelogio() {
-  clearInterval(countdownInterval);
-  countdownInterval = null;
-}
-
-// Alternar entre foco e pausa
-function trocarModo() {
-  if (modo === 'foco') {
-    focosFeitos++;
-
-    if (focosFeitos >= FOCOS_ATE_PAUSA_LONGA) {
-      entrarNoModo('pausa-longa');
+      if (focosFeitos >= FOCOS_ATE_PAUSA_LONGA) {
+        entrarNoModo('pausa-longa');
+      } else {
+        entrarNoModo('pausa');
+      }
     } else {
-      entrarNoModo('pausa');
-    }
-  } else {
-    if (modo === 'pausa-longa') {
-      focosFeitos = 0;
-    }
+      if (modo === 'pausa-longa') {
+        focosFeitos = 0;
+      }
 
-    entrarNoModo('foco');
+      entrarNoModo('foco');
+    }
   }
-}
 
-// Configurar e iniciar novo modo
-function entrarNoModo(novoModo) {
-  pararRelogio();
+  // Configurar e iniciar novo modo
+  function entrarNoModo(novoModo) {
+    pararRelogio();
 
-  modo = novoModo;
-  tempoTotal = MODOS[modo].tempo;
-  countdown = tempoTotal;
+    modo = novoModo;
+    tempoTotal = MODOS[modo].tempo;
+    countdown = tempoTotal;
 
+    mostrarTempo();
+    atualizarAnel();
+    desenharCiclo();
+
+    startCountdown();
+  }
+
+  // Exibir tempo
+  function mostrarTempo() {
+    countdownElement.textContent = formatTime(countdown);
+  }
+
+  // Atualizar progresso circular
+  function atualizarAnel() {
+    const fracao = countdown / tempoTotal;
+
+    ringProgress.style.strokeDashoffset = 100 - fracao * 100;
+  }
+
+  // Alterar cor do anel
+  function pintarAnel(cor) {
+    ringProgress.style.stroke = cor;
+  }
+
+  // Atualizar tomates
+  function desenharCiclo() {
+    const feitos = Math.min(focosFeitos, FOCOS_ATE_PAUSA_LONGA);
+    const faltam = FOCOS_ATE_PAUSA_LONGA - feitos;
+    tomatesElement.textContent =
+      '🍅'.repeat(feitos) + '⚪'.repeat(faltam);
+  }
+
+  // Inicialização deste relógio
+  // (a cópia pode vir com a cor e o tempo do original: limpamos tudo)
+  ringProgress.style.stroke = '';
   mostrarTempo();
   atualizarAnel();
   desenharCiclo();
 
-  startCountdown();
+  // O que este relógio "oferece" para quem está fora dele
+  return {
+    start: startCountdown,
+    pause: pauseCountdown,
+    reset: resetCountdown,
+    pausaLonga: () => entrarNoModo('pausa-longa')
+  };
 }
+
+// ─────────────────────────────────────────────────────────────
+// Funções que não dependem de um relógio específico
+// ─────────────────────────────────────────────────────────────
 
 // Reproduzir alarme
 function tocarAlarme() {
@@ -138,53 +195,61 @@ function formatTime(time) {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-// Exibir tempo
-function mostrarTempo() {
-  countdownElement.textContent = formatTime(countdown);
+// ─────────────────────────────────────────────────────────────
+// SELEÇÃO: qual relógio os botões controlam
+// ─────────────────────────────────────────────────────────────
+let timerSelecionado = null;
+
+function selecionar(clockArea, timer) {
+  // tira a marca de todos...
+  document.querySelectorAll('.clock-area').forEach((area) => {
+    area.classList.remove('selecionado');
+  });
+
+  // ...e coloca só neste
+  clockArea.classList.add('selecionado');
+  timerSelecionado = timer;
 }
 
-// Atualizar progresso circular
-function atualizarAnel() {
-  const fracao = countdown / tempoTotal;
+// Liga um clockArea a um relógio novo e deixa ele clicável
+function prepararRelogio(clockArea) {
+  const timer = criarTimer(clockArea);
 
-  ringProgress.style.strokeDashoffset = 100 - fracao * 100;
+  clockArea.addEventListener('click', () => {
+    selecionar(clockArea, timer);
+  });
+
+  selecionar(clockArea, timer); // o relógio novo já começa selecionado
 }
 
-// Alterar cor do anel
-function pintarAnel(cor) {
-  ringProgress.style.stroke = cor;
+// Botão +: cria um relógio novo (no máximo 3)
+function criarNovoTimer() {
+  if (relogiosElement.querySelectorAll('.clock-area').length >= MAX_POMODOROS) return;
+
+  const relogioOriginal = document.querySelector('.clock-area');
+  const novoRelogio = relogioOriginal.cloneNode(true); // copia só o HTML (sem eventos, sem estado)
+
+  relogiosElement.appendChild(novoRelogio);
+  prepararRelogio(novoRelogio); // dá "vida" à cópia
+
+  if (relogiosElement.querySelectorAll('.clock-area').length >= MAX_POMODOROS) {
+    buttonPlusPomodoro.disabled = true;
+  }
 }
 
-// Atualizar tomates
-function desenharCiclo() {
-  const feitos = Math.min(focosFeitos, FOCOS_ATE_PAUSA_LONGA);
-  const faltam = FOCOS_ATE_PAUSA_LONGA - feitos;
-  tomatesElement.textContent =
-    '🍅'.repeat(feitos) + '⚪'.repeat(faltam);
-}
-
-// Eventos dos botões
-buttonStart.addEventListener('click', startCountdown);
-buttonPause.addEventListener('click', pauseCountdown);
-buttonReset.addEventListener('click', resetCountdown);
-buttonLongPause.addEventListener('click', () => {
-  entrarNoModo('pausa-longa');
-});
+// ─────────────────────────────────────────────────────────────
+// Eventos da barra única: agem no relógio selecionado
+// ─────────────────────────────────────────────────────────────
+buttonStart.addEventListener('click', () => timerSelecionado.start());
+buttonPause.addEventListener('click', () => timerSelecionado.pause());
+buttonReset.addEventListener('click', () => timerSelecionado.reset());
+buttonLongPause.addEventListener('click', () => timerSelecionado.pausaLonga());
+buttonPlusPomodoro.addEventListener('click', criarNovoTimer);
 
 // Dark mode
 inputDarkmode.addEventListener('change', () => {
   document.body.classList.toggle('dark', inputDarkmode.checked);
 });
 
-// Inicialização
-mostrarTempo();
-atualizarAnel();
-desenharCiclo();
-
-buttonPlusPomodoro.addEventListener('click', () => {
-  criarNovoTimer();
-
-});
-
-
-
+// Inicialização: o relógio que já está no HTML
+prepararRelogio(document.querySelector('.clock-area'));

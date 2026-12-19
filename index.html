@@ -47,23 +47,31 @@
         <button class="button-pause">Pause</button>
         <button class="button-reset">Reset</button>
         <button class="button-long-pause">Long Pause</button>
+        <button class="btn-add" aria-label="Adicionar">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10" stroke-width="1.5" opacity="0.35"/>
+          <path d="M12 7.5v9M7.5 12h9"/>
+          </svg>
+        </button>
       </div>
-      <div class="ring"> 
-        <svg class="ring-svg" viewBox="0 0 200 200">
-          <!-- círculo de fundo (trilho) -->
-          <circle class="ring-track" cx="100" cy="100" r="90" />
-          <!-- círculo que esvazia. pathLength="100" = a volta inteira vale 100 -->
-          <circle class="ring-progress" cx="100" cy="100" r="90" pathLength="100" />
-        </svg>
-        <div class="countdown">--:--</div>
-      </div>
-      <div class="destino"></div>
-      <!-- 🍅 Ciclo: quantos focos faltam para a pausa longa (o JS preenche) -->
-      <div class="ciclo">
-        <span class="tomates"></span>
-        <span class="ciclo-texto"></span>
-      </div>
-      
+      <div class="relogios">
+        <div class="clock-area">
+          <div class="ring"> 
+            <svg class="ring-svg" viewBox="0 0 200 200">
+              <!-- círculo de fundo (trilho) -->
+              <circle class="ring-track" cx="100" cy="100" r="90" />
+              <!-- círculo que esvazia. pathLength="100" = a volta inteira vale 100 -->
+              <circle class="ring-progress" cx="100" cy="100" r="90" pathLength="100" />
+            </svg>
+            <div class="countdown">--:--</div>
+          </div> 
+          <div class="ciclo">
+            <span class="tomates"></span>
+            <span class="ciclo-texto"></span>
+          </div>
+        </div>
+      </div>  
     </div>
   </main>
   
