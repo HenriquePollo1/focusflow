@@ -65,7 +65,14 @@
       </div>
       <div class="relogios">
         <div class="clock-area">
-          <div class="ring"> 
+          <!-- ✖ Remove este relógio (some sozinho quando só sobra um) -->
+          <button class="btn-close" aria-label="Remover relógio" title="Remover relógio">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M7 7l10 10M17 7L7 17"/>
+            </svg>
+          </button>
+          <div class="ring">
             <svg class="ring-svg" viewBox="0 0 200 200">
               <!-- círculo de fundo (trilho) -->
               <circle class="ring-track" cx="100" cy="100" r="90" />

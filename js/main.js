@@ -183,6 +183,7 @@ function criarTimer(clockArea) {
     pause: pauseCountdown,
     reset: resetCountdown,
     pausaLonga: () => entrarNoModo('pausa-longa'),
+    parar: pararRelogio,
     adicionarMinutos: adicionarMinutos
   };
 }
@@ -213,6 +214,9 @@ function formatTime(time) {
 // ─────────────────────────────────────────────────────────────
 let timerSelecionado = null;
 
+// "Agenda" que liga cada clockArea (HTML) ao seu timer (JS)
+const timersPorArea = new Map();
+
 function selecionar(clockArea, timer) {
   // tira a marca de todos...
   document.querySelectorAll('.clock-area').forEach((area) => {
@@ -227,12 +231,36 @@ function selecionar(clockArea, timer) {
 // Liga um clockArea a um relógio novo e deixa ele clicável
 function prepararRelogio(clockArea) {
   const timer = criarTimer(clockArea);
+  timersPorArea.set(clockArea, timer);
 
   clockArea.addEventListener('click', () => {
     selecionar(clockArea, timer);
   });
 
+  clockArea.querySelector('.btn-close').addEventListener('click', (evento) => {
+    evento.stopPropagation(); // não deixa o clique "subir" e selecionar o relógio que vai sumir
+    removerRelogio(clockArea);
+  });
+
   selecionar(clockArea, timer); // o relógio novo já começa selecionado
+}
+
+// Botão ✖: remove um relógio (sempre sobra pelo menos um)
+function removerRelogio(clockArea) {
+  if (timersPorArea.size <= 1) return;
+
+  const timer = timersPorArea.get(clockArea);
+  timer.parar();                  // IMPORTANTE: para o setInterval, senão ele continua contando escondido
+  timersPorArea.delete(clockArea);
+  clockArea.remove();             // tira o HTML da tela
+
+  // Se removemos o selecionado, seleciona o primeiro que sobrou
+  if (timerSelecionado === timer) {
+    const [primeiraArea, primeiroTimer] = timersPorArea.entries().next().value;
+    selecionar(primeiraArea, primeiroTimer);
+  }
+
+  buttonPlusPomodoro.disabled = false; // abriu vaga: o + volta a funcionar
 }
 
 // Botão +: cria um relógio novo (no máximo 3)

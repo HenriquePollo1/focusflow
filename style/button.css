@@ -180,6 +180,27 @@ input:checked + .slider:before {
   transform: scale(0.95);
 }
 
-.btn-close { color: #E4572E; background: none; border: none; cursor: pointer; }
-.btn-close:hover { color: #c2411d; }
+/* ✖ Botão de remover: no canto de cima, à direita, do relógio */
+.btn-close {
+  position: absolute; /* se posiciona em relação à .clock-area (que é relative) */
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  padding: 0.25rem;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.btn-close:hover {
+  color: var(--color-red);
+  background-color: rgba(217, 72, 59, 0.1);
+}
+
+/* Se só sobrou UM relógio, esconde o ✖ (não dá pra ficar sem nenhum) */
+.clock-area:only-child .btn-close {
+  display: none;
+}
 

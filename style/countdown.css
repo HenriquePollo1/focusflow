@@ -41,6 +41,7 @@
   border-radius: 1.5rem;
   border: 2px solid transparent; /* reserva o espaço da borda, para nada "pular" ao selecionar */
   cursor: pointer;               /* mostra que dá para clicar */
+  position: relative;            /* "âncora" para o botão ✖ ficar no canto */
   transition: border-color 0.2s, background-color 0.2s;
 }
 
