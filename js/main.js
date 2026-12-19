@@ -267,9 +267,20 @@ document.querySelectorAll('.btn-minutos').forEach((botao) => {
   });
 });
 
-// Dark mode
+// Dark mode (lembrado no localStorage)
+function aplicarTema(escuro) {
+  document.body.classList.toggle('dark', escuro);
+  inputDarkmode.checked = escuro; // o interruptor acompanha o tema
+}
+
+// Ao abrir a página: lê o que foi salvo da última vez
+// (o localStorage só guarda texto, por isso comparamos com 'true')
+aplicarTema(localStorage.getItem('darkmode') === 'true');
+
+// Ao clicar no interruptor: aplica e salva
 inputDarkmode.addEventListener('change', () => {
-  document.body.classList.toggle('dark', inputDarkmode.checked);
+  aplicarTema(inputDarkmode.checked);
+  localStorage.setItem('darkmode', inputDarkmode.checked);
 });
 
 // Inicialização: o relógio que já está no HTML
