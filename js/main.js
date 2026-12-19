@@ -82,15 +82,27 @@ function criarTimer(clockArea) {
     pintarAnel('yellow');
   }
 
-  // Reiniciar cronômetro
+  // Reiniciar cronômetro (volta ao tempo original do modo, sem os minutos extras)
   function resetCountdown() {
     pararRelogio();
 
+    tempoTotal = MODOS[modo].tempo;
     countdown = tempoTotal;
 
     mostrarTempo();
     atualizarAnel();
     pintarAnel('red');
+  }
+
+  // Somar minutos ao tempo que falta
+  function adicionarMinutos(minutos) {
+    const segundos = minutos * 60;
+
+    countdown += segundos;
+    tempoTotal += segundos; // o "total" cresce junto, senão o anel passaria de 100%
+
+    mostrarTempo();
+    atualizarAnel();
   }
 
   // Encerrar intervalo
@@ -170,7 +182,8 @@ function criarTimer(clockArea) {
     start: startCountdown,
     pause: pauseCountdown,
     reset: resetCountdown,
-    pausaLonga: () => entrarNoModo('pausa-longa')
+    pausaLonga: () => entrarNoModo('pausa-longa'),
+    adicionarMinutos: adicionarMinutos
   };
 }
 
@@ -245,6 +258,14 @@ buttonPause.addEventListener('click', () => timerSelecionado.pause());
 buttonReset.addEventListener('click', () => timerSelecionado.reset());
 buttonLongPause.addEventListener('click', () => timerSelecionado.pausaLonga());
 buttonPlusPomodoro.addEventListener('click', criarNovoTimer);
+
+// Menu de minutos: um único código para os 3 botões
+document.querySelectorAll('.btn-minutos').forEach((botao) => {
+  botao.addEventListener('click', () => {
+    const minutos = Number(botao.dataset.minutos); // lê o data-minutos="5" do HTML
+    timerSelecionado.adicionarMinutos(minutos);
+  });
+});
 
 // Dark mode
 inputDarkmode.addEventListener('change', () => {

@@ -144,6 +144,42 @@ input:checked + .slider:before {
 .btn-add { color: #E4572E; background: none; border: none; cursor: pointer; }
 .btn-add:hover { color: #c2411d; }
 
+/* ⏱️ Menu de somar minutos */
+.menu-minutos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.menu-minutos-texto {
+  font: var(--font-small);
+  color: var(--color-muted);
+}
+
+/* Botões "contornados": mais discretos que os principais */
+.btn-minutos {
+  font-family: var(--font-family);
+  font-weight: var(--font-bold);
+  color: var(--color-red);
+  background: none;
+  border: 2px solid var(--color-red);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.btn-minutos:hover {
+  background-color: var(--color-red);
+  color: white;
+}
+
+.btn-minutos:active {
+  transform: scale(0.95);
+}
+
 .btn-close { color: #E4572E; background: none; border: none; cursor: pointer; }
 .btn-close:hover { color: #c2411d; }
 
